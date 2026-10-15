@@ -16,7 +16,8 @@ html[lang="ko"] .ip-home { --ip-display-font:var(--font-ip-rounded),"IP Rounded 
 .ip-home .ip-hero h1 span { display:block; }
 .ip-home .ip-hero-copy .ip-landing-description { max-width:620px; margin:20px auto 24px; font-size:18px; line-height:1.5; }
 .ip-hero-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px; }
-.ip-release-status { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 22px; border-radius:28px; background:var(--ip-button); color:var(--ip-button-ink); font-size:15px; font-weight:600; }
+.ip-release-status { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 22px; border-radius:28px; background:var(--ip-button); color:var(--ip-button-ink); font-size:15px; font-weight:600; transition:background .2s, transform .2s; }
+.ip a.ip-release-status:hover { background:var(--ip-button-hover); color:var(--ip-button-ink); transform:translateY(-2px); }
 .ip-home .ip-hero .ip-button { min-width:0; min-height:46px; font-size:15px; padding:10px 22px; gap:16px; }
 .ip-home .ip-hero-caption { font-size:12px; margin-top:16px; }
 .ip-home .ip-wrap { max-width:1120px; }

@@ -5,7 +5,7 @@ import { Shell } from "@/components/inspirplanet/Shell";
 import { copy } from "@/lib/inspirplanet/copy";
 import { inspirplanetLanguage, inspirplanetRoute as route, type PageQuery } from "@/lib/inspirplanet-languages";
 import { pageMetadata } from "@/lib/inspirplanet/metadata";
-import { inspirplanetSchema } from "@/lib/inspirplanet/schema";
+import { INSPIRPLANET_APP_STORE, inspirplanetSchema } from "@/lib/inspirplanet/schema";
 import { jsonLd } from "@/lib/rediscover-schema";
 
 export async function generateMetadata({ searchParams }: { searchParams: PageQuery }) {
@@ -31,7 +31,7 @@ export default async function Product({ searchParams }: { searchParams: PageQuer
         <p className="ip-landing-kicker">{l.hero[6]}</p>
         <h1 id="hero-title"><span>{l.hero[0]}</span><span>{l.hero[1]}</span></h1>
         <p className="ip-landing-description">{l.hero[2]}</p>
-        <div className="ip-hero-actions"><span className="ip-release-status">{l.hero[3]}</span><a className="ip-button ip-button-glass" href="#explore">{l.hero[4]}<span aria-hidden="true">↓</span></a></div>
+        <div className="ip-hero-actions"><a className="ip-release-status" href={INSPIRPLANET_APP_STORE}>{l.hero[3]}</a><a className="ip-button ip-button-glass" href="#explore">{l.hero[4]}<span aria-hidden="true">↓</span></a></div>
         <div className="ip-hero-caption">{l.hero[5]}</div>
       </div>
     </section>
@@ -44,6 +44,6 @@ export default async function Product({ searchParams }: { searchParams: PageQuer
     </section>
     <section className="ip-return-section ip-wrap"><div><p className="ip-eyebrow">{l.later[0]}</p><h2>{l.later[1]}</h2><p>{l.later[2]}</p></div><figure><Device src={screenshot(chinese ? "05-related" : "05-discover")} sizes="(max-width: 600px) 65vw, 240px" alt={c.product.captions[4]} /><figcaption>{c.product.captions[4]}</figcaption></figure></section>
     <section className="ip-reassurance ip-wrap"><div><p className="ip-eyebrow">{c.trust[0]}</p><h2>{c.trust[1]} {c.trust[2]}</h2><p>{c.trust[3]}</p><Link className="ip-text-link" href={route("/privacy",lang)}>{c.trust[4]}</Link></div><div><p className="ip-eyebrow">{c.help[0]}</p><h2>{c.help[1]}</h2><p>{c.support[3]}</p><Link className="ip-text-link" href={route("/support",lang)}>{c.help[2]}</Link></div></section>
-    <section className="ip-landing-end ip-wrap"><h2>{l.finish[0]}</h2><p>{l.finish[1]}</p><span className="ip-release-status">{l.hero[3]}</span></section>
+    <section className="ip-landing-end ip-wrap"><h2>{l.finish[0]}</h2><p>{l.finish[1]}</p><a className="ip-release-status" href={INSPIRPLANET_APP_STORE}>{l.hero[3]}</a></section>
   </Shell>;
 }

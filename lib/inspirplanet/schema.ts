@@ -2,7 +2,8 @@ import { inspirplanetLanguages, inspirplanetRoute, type Language } from "../insp
 import { ABOUT_URL, siteUrl } from "../site";
 import { copy } from "./copy";
 
-// Add downloadUrl / offers here once the App Store listing is live.
+export const INSPIRPLANET_APP_STORE = "https://apps.apple.com/us/app/inspirplanet/id6817612622";
+
 export function inspirplanetSchema(lang: Language) {
   const origin = new URL(siteUrl()).origin;
   const pageUrl = new URL(inspirplanetRoute("", lang), origin).href;
@@ -31,6 +32,9 @@ export function inspirplanetSchema(lang: Language) {
         name: "InspirPlanet",
         description: c.meta[3],
         url: pageUrl,
+        downloadUrl: INSPIRPLANET_APP_STORE,
+        installUrl: INSPIRPLANET_APP_STORE,
+        sameAs: [INSPIRPLANET_APP_STORE],
         applicationCategory: "ProductivityApplication",
         operatingSystem: "iOS",
         inLanguage: inspirplanetLanguages.map((locale) => locale.code),
