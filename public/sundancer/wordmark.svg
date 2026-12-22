@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -7 1005 86" role="img" aria-label="Sundancer">
+  <g fill="none" stroke="#fbf5ed" stroke-width="7.7" stroke-linejoin="round">
+    <path d="M75 14C74 4 67 0 55 0H21C7 0 1 6 1 18S8 35 21 35H56C69 35 76 41 76 53S70 72 56 72H20C8 72 1 68 0 57"/>
+    <path transform="translate(115)" d="M0-3V47Q0 72 26 72H48Q74 72 74 47V-3"/>
+    <path transform="translate(228)" d="M0 75V0H5L71 72H76V-3"/>
+    <path transform="translate(343)" d="M0 0H45C67 0 78 12 78 36S67 72 45 72H0Z"/>
+    <path transform="translate(460)" d="M0 74 40 0H44L84 74"/>
+    <path transform="translate(583)" d="M0 75V0H5L71 72H76V-3"/>
+    <path transform="translate(698)" d="M76 51C74 66 65 72 49 72H28Q0 72 0 45V27Q0 0 28 0H49C65 0 74 6 76 21"/>
+    <path transform="translate(813)" d="M-3 0H68M0 32V72H68M0 35H58"/>
+    <path transform="translate(920)" d="M0 75V0H49Q72 0 72 21T49 42H0M44 42L74 75"/>
+  </g>
+</svg>

@@ -11,6 +11,16 @@ export type Project = {
 
 const projects: Project[] = [
   {
+    id: "sundancer",
+    title: "Sundancer",
+    subtitle: "macOS · Linux",
+    description:
+      "Personal computing infrastructure and a distributed harness for the machines and agents you use.",
+    href: "/sundancer",
+    year: 2026,
+    featured: true,
+  },
+  {
     id: "inspirplanet",
     title: "InspirPlanet",
     subtitle: "iPhone",

@@ -2,12 +2,21 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { rediscoverLanguages, type Language } from "@/lib/rediscover-languages";
 
+const defaultClasses = {
+  root: "rd-language",
+  trigger: "rd-language-trigger",
+  chevron: "rd-language-chevron",
+  menu: "rd-language-menu",
+};
+
 export function LanguageMenu({
   lang,
   label,
+  classes = defaultClasses,
 }: {
   lang: Language;
   label: string;
+  classes?: typeof defaultClasses;
 }) {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -67,14 +76,14 @@ export function LanguageMenu({
   }
   return (
     <div
-      className="rd-language"
+      className={classes.root}
       ref={root}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node)) close();
       }}
     >
       <button
-        className="rd-language-trigger"
+        className={classes.trigger}
         ref={trigger}
         type="button"
         aria-label={`${label}: ${rediscoverLanguages[selected].label}`}
@@ -102,7 +111,7 @@ export function LanguageMenu({
         </svg>
         <span>{rediscoverLanguages[selected].label}</span>
         <svg
-          className="rd-language-chevron"
+          className={classes.chevron}
           width="10"
           height="10"
           viewBox="0 0 12 12"
@@ -118,7 +127,7 @@ export function LanguageMenu({
         aria-label={label}
         aria-hidden={!open}
         inert={!open}
-        className={`rd-language-menu${open ? " is-open" : ""}${closing ? " is-closing" : ""}`}
+        className={`${classes.menu}${open ? " is-open" : ""}${closing ? " is-closing" : ""}`}
         onKeyDown={(event) => {
           const index = items.current.indexOf(
             document.activeElement as HTMLButtonElement,
@@ -171,7 +180,7 @@ export function LanguageMenu({
             }}
             onClick={() => choose(locale.code)}
           >
-            <span>{locale.label}</span>
+            <span lang={locale.code}>{locale.label}</span>
             <svg
               width="14"
               height="14"

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { rediscoverLanguages, route } from "@/lib/rediscover-languages";
 import { siteUrl } from "@/lib/site";
+import { sundancerRoutes } from "@/lib/sundancer";
 
 import { inspirplanetLanguages, inspirplanetRoute } from "@/lib/inspirplanet-languages";
 
@@ -15,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => new URL(path, origin).href;
   // /about redirects off-site and /members is a placeholder; keep them out.
   const studio: MetadataRoute.Sitemap = [
-    { url: url("/"), lastModified: "2026-10-07", changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/"), lastModified: "2026-12-22", changeFrequency: "monthly", priority: 0.8 },
   ];
   const rediscover = rediscoverPages.flatMap(({ path, updated, priority }) => {
     const languages = Object.fromEntries([
@@ -37,5 +38,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const languages = Object.fromEntries([["x-default", url(inspirplanetRoute(path))], ...inspirplanetLanguages.map(locale => [locale.code, url(inspirplanetRoute(path,locale.code))])]);
     return inspirplanetLanguages.map(locale => ({ url: url(inspirplanetRoute(path,locale.code)), lastModified: "2026-10-02", changeFrequency: "monthly" as const, priority: path === "" ? 0.9 : 0.4, alternates: { languages } }));
   });
-  return [...studio, ...rediscover, ...inspirplanet];
+  const sundancerLanguages = Object.fromEntries([
+    ["x-default", url(sundancerRoutes.en)],
+    ...Object.entries(sundancerRoutes).map(([code, path]) => [code, url(path)]),
+  ]);
+  const sundancer = Object.values(sundancerRoutes).map((path) => ({
+    url: url(path),
+    lastModified: "2026-12-22",
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
+    alternates: { languages: sundancerLanguages },
+  }));
+  return [...studio, ...rediscover, ...inspirplanet, ...sundancer];
 }
