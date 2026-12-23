@@ -11,6 +11,15 @@ export type Project = {
 
 const projects: Project[] = [
   {
+    id: "agentbox",
+    title: "AgentBox",
+    subtitle: "Linux",
+    description: "Run AI agents in private MicroVMs and keep project results between runs.",
+    href: "/agentbox",
+    year: 2026,
+    featured: true,
+  },
+  {
     id: "sundancer",
     title: "Sundancer",
     subtitle: "macOS · Linux",

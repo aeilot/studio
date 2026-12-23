@@ -1,3 +1,4 @@
+import { agentboxRoutes } from "@/lib/agentbox";
 import type { MetadataRoute } from "next";
 import { rediscoverLanguages, route } from "@/lib/rediscover-languages";
 import { siteUrl } from "@/lib/site";
@@ -16,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => new URL(path, origin).href;
   // /about redirects off-site and /members is a placeholder; keep them out.
   const studio: MetadataRoute.Sitemap = [
-    { url: url("/"), lastModified: "2026-12-22", changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/"), lastModified: "2026-12-23", changeFrequency: "monthly", priority: 0.8 },
   ];
   const rediscover = rediscoverPages.flatMap(({ path, updated, priority }) => {
     const languages = Object.fromEntries([
@@ -49,5 +50,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
     alternates: { languages: sundancerLanguages },
   }));
-  return [...studio, ...rediscover, ...inspirplanet, ...sundancer];
+  const languages = Object.fromEntries([
+    ["x-default", url(agentboxRoutes.en)],
+    ...Object.entries(agentboxRoutes).map(([code, path]) => [code, url(path)]),
+  ]);
+  const agentbox = Object.values(agentboxRoutes).map(path => ({
+    url: url(path),
+    priority: 0.9,
+    alternates: { languages },
+  }));
+  return [...studio, ...agentbox, ...rediscover, ...inspirplanet, ...sundancer];
 }
