@@ -21,12 +21,12 @@ export const fr = {
   learn: "Associer des appareils",
   conversation: "Un espace de travail, trois points d’entrée.",
   shared:
-    "Le chat Mission, la ligne de commande et les clients MCP utilisent la même identité d’appareil. Demandez à votre agent de lancer une tâche et suivez sa progression plus tard dans le terminal.",
+    "Chaque lancement ouvre une nouvelle conversation. Retrouvez vos échanges sur cette machine avec `/chats`. Appuyez sur `F2` pour voir les appareils, les tâches et les demandes à approuver.",
   interfaces: "Modes d’utilisation de Sundancer",
   chat: {
     name: "Chat Mission",
     heading: "Confiez la planification à un agent.",
-    text: "Choisissez Codex, Claude Code, Gemini CLI ou OpenCode. Discutez de votre objectif, examinez les étapes proposées et décidez quand lancer l’exécution. Vous pouvez déléguer l’analyse à un autre agent autorisé.",
+    text: "Choisissez Codex, Claude Code, Gemini CLI ou OpenCode. Avec `/effort`, réglez le niveau de raisonnement de Codex ou de Claude. Utilisez `/team` pour comparer plusieurs approches et vérifiez les questions destinées à chaque agent avant l’envoi.",
     link: "Découvrir comment les agents collaborent",
     enlarge: "Afficher Mission Control en taille réelle",
     alt: "Mission Control de Sundancer affiche deux résultats CPU vérifiés et l’analyse d’un second agent.",
@@ -46,14 +46,14 @@ export const fr = {
   },
   cli: {
     name: "CLI",
-    heading: "Exécutez un workflow sans modèle d’IA.",
-    text: "Créez un pipeline de tâches qui dépendent les unes des autres ou faites tester plusieurs combinaisons de paramètres par différents workers. Enregistrez le workflow pour le relancer ou reprenez une exécution en conservant les tentatives précédentes.",
-    link: "Découvrir les pipelines",
-    caption:
-      "Commandes shell pour un pipeline de recherche déjà configuré avec un worker GPU et un programme autorisé.",
-    preview: "Vérifier le plan",
-    run: "Lancer le pipeline",
-    collect: "Consulter l’exécution initiale",
+    heading: "Testez la même révision sur deux machines.",
+    text: "Commencez par lancer les tests du projet en local. Vérifiez les fichiers à partager, puis ajoutez une machine Linux jumelée si nécessaire. Chaque machine contrôle ses autorisations et renvoie ses propres résultats.",
+    link: "Configurer la CI du projet",
+    caption: "Depuis un projet Rust, Python ou shell avec des tests, vérifiez sundancer.json avant la première exécution.",
+    configure: "Créer la configuration",
+    preview: "Vérifier les fichiers et les tests",
+    run: "Valider et lancer en local",
+    collect: "Vérifier les derniers résultats",
   },
   runtime: "Vos tâches continuent après la fin de la session.",
   execution:
@@ -76,6 +76,8 @@ export const fr = {
   first: "Une machine suffit pour commencer.",
   platforms: "Pour les Mac avec puce Apple et les machines Linux x86-64 ou ARM64.",
   methods: "Méthode d’installation",
+  reviewScript: "Voir le script",
+  release: "Notes de version de Sundancer",
   instructions:
     "Lancez `sundancer`, puis saisissez `/node` et `/start @local` pour essayer le test CPU intégré. Pour ajouter une deuxième machine, installez-y Sundancer et ouvrez `/pair` sur les deux appareils.",
   quick: "Démarrage rapide",

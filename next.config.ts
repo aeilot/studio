@@ -21,6 +21,12 @@ export default function nextConfig(phase: string): NextConfig {
     },
     async redirects() {
       return [
+        // Keep the command short and serve the same source users can review.
+        {
+          source: "/sundancer/install.sh",
+          destination: "https://raw.githubusercontent.com/aeilot/sundancer/main/install.sh",
+          permanent: false,
+        },
         {
           source: "/about/index.html",
           destination: "/about",

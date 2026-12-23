@@ -21,12 +21,12 @@ export const es = {
   learn: "Cómo vincular dispositivos",
   conversation: "Un espacio de trabajo, tres vías de acceso.",
   shared:
-    "El chat de la misión, la línea de comandos y los clientes MCP comparten la identidad del dispositivo. Inicia una tarea con tu agente y consulta su progreso más tarde desde la terminal.",
+    "Cada vez que abres Sundancer se inicia una conversación nueva. Retoma las de este equipo con `/chats`. Pulsa `F2` para ver los dispositivos, las tareas y las solicitudes pendientes de aprobación.",
   interfaces: "Formas de usar Sundancer",
   chat: {
     name: "Chat",
     heading: "Pide a un agente que planifique el trabajo.",
-    text: "Elige Codex, Claude Code, Gemini CLI u OpenCode. Define el objetivo con el agente, revisa los pasos que propone y decide cuándo empezar. Puedes delegar el análisis en otro agente autorizado.",
+    text: "Elige Codex, Claude Code, Gemini CLI u OpenCode. Usa `/effort` para ajustar el nivel de razonamiento de Codex o Claude. Con `/team` puedes pedir a varios agentes que comparen alternativas y revisar cada pregunta antes de enviarla.",
     link: "Cómo colaboran los agentes",
     enlarge: "Ver Mission Control a tamaño completo",
     alt: "Mission Control de Sundancer muestra dos resultados verificados de pruebas de CPU y el análisis de un segundo agente.",
@@ -46,14 +46,14 @@ export const es = {
   },
   cli: {
     name: "Comandos",
-    heading: "Ejecuta un flujo de trabajo sin usar un modelo.",
-    text: "Encadena tareas que dependen unas de otras o reparte distintas combinaciones de parámetros entre varios nodos. Guarda el flujo para volver a ejecutarlo o retoma una ejecución anterior con sus intentos originales.",
-    link: "Explorar las cadenas de tareas",
-    caption:
-      "Estos comandos usan un flujo de búsqueda ya configurado que se ejecuta en un nodo con GPU mediante un programa autorizado.",
-    preview: "Revisar el plan",
-    run: "Iniciar la cadena de tareas",
-    collect: "Consultar la ejecución original",
+    heading: "Prueba el mismo código en dos equipos.",
+    text: "Empieza con las pruebas del proyecto en tu equipo. Revisa los archivos que vas a compartir y añade una estación Linux vinculada cuando la necesites. Cada equipo comprueba sus permisos y devuelve sus propios resultados.",
+    link: "Configurar la CI del proyecto",
+    caption: "Ejecuta los comandos en un proyecto de Rust, Python o shell con pruebas. Revisa sundancer.json antes de la primera ejecución.",
+    configure: "Crear la configuración",
+    preview: "Revisar los archivos y las pruebas",
+    run: "Confirmar y ejecutar en local",
+    collect: "Verificar los últimos resultados",
   },
   runtime: "Cierras la terminal y el trabajo sigue.",
   execution:
@@ -76,6 +76,8 @@ export const es = {
   first: "Empieza con un solo equipo.",
   platforms: "Compatible con equipos Mac con chip de Apple y con Linux en x86-64 o ARM64.",
   methods: "Método de instalación",
+  reviewScript: "Ver el script",
+  release: "Notas de la versión de Sundancer",
   instructions:
     "Ejecuta `sundancer` y escribe primero `/node` y después `/start @local` para probar el experimento de CPU incluido. Para añadir otro equipo, instala Sundancer en él y abre `/pair` en ambos dispositivos.",
   quick: "Inicio rápido",

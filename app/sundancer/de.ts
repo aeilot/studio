@@ -21,12 +21,12 @@ export const de = {
   learn: "So koppelst du Geräte",
   conversation: "Ein Arbeitsbereich, drei Zugänge.",
   shared:
-    "Der Mission-Chat, die Kommandozeile und MCP-Clients nutzen dieselbe Geräteidentität. Lass deinen Agenten eine Aufgabe starten und prüfe später im Terminal den Fortschritt.",
+    "Bei jedem Start öffnet sich ein neuer Chat. Mit `/chats` setzt du frühere Gespräche auf diesem Gerät fort. `F2` zeigt Geräte, Aufgaben und ausstehende Freigaben.",
   interfaces: "Sundancer verwenden",
   chat: {
     name: "Mission-Chat",
     heading: "Lass einen Agenten die Arbeit planen.",
-    text: "Wähle Codex, Claude Code, Gemini CLI oder OpenCode. Besprich dein Ziel, prüfe die vorgeschlagenen Schritte und entscheide, wann es losgeht. Die Analyse kannst du einem weiteren autorisierten Agenten übertragen.",
+    text: "Wähle Codex, Claude Code, Gemini CLI oder OpenCode. Mit `/effort` legst du den Denkaufwand für Codex oder Claude fest. Mit `/team` lässt du mehrere Agenten Lösungen vergleichen. Prüfe die einzelnen Fragen vor dem Absenden.",
     link: "So arbeiten Agenten zusammen",
     enlarge: "Mission Control in Originalgröße anzeigen",
     alt: "Sundancer Mission Control zeigt zwei geprüfte CPU-Ergebnisse und die Analyse eines zweiten Agenten.",
@@ -46,14 +46,14 @@ export const de = {
   },
   cli: {
     name: "CLI",
-    heading: "Starte einen Workflow ohne KI-Modell.",
-    text: "Lege eine Pipeline mit voneinander abhängigen Aufgaben an oder verteile Tests mit unterschiedlichen Parametern auf mehrere Worker. Speichere den Workflow zum erneuten Ausführen oder setze einen bestehenden Lauf fort. Die bisherigen Versuche bleiben erhalten.",
-    link: "Pipelines erkunden",
-    caption:
-      "Shell-Befehle für eine vorbereitete Suchpipeline mit einem GPU-Worker und einem freigegebenen Programm.",
-    preview: "Plan prüfen",
-    run: "Pipeline starten",
-    collect: "Ursprünglichen Lauf prüfen",
+    heading: "Teste denselben Stand auf zwei Geräten.",
+    text: "Führe die Tests deines Projekts zuerst lokal aus. Prüfe die Dateien und füge bei Bedarf einen gekoppelten Linux-Rechner hinzu. Jedes Gerät prüft seine Berechtigungen und liefert eigene Ergebnisse.",
+    link: "Projekt-CI einrichten",
+    caption: "Starte in einem Rust-, Python- oder Shell-Projekt mit Tests. Prüfe vor dem ersten Lauf die Datei sundancer.json.",
+    configure: "Projekt konfigurieren",
+    preview: "Dateien und Tests prüfen",
+    run: "Bestätigen und lokal testen",
+    collect: "Letzte Ergebnisse verifizieren",
   },
   runtime: "Deine Aufgaben laufen nach Sitzungsende weiter.",
   execution:
@@ -76,6 +76,8 @@ export const de = {
   first: "Ein Rechner reicht für den Anfang.",
   platforms: "Für Macs mit Apple-Chip und Linux auf x86-64 oder ARM64.",
   methods: "Installationsmethode",
+  reviewScript: "Skript ansehen",
+  release: "Versionshinweise für Sundancer",
   instructions:
     "Starte `sundancer` und gib nacheinander `/node` und `/start @local` ein, um das integrierte CPU-Experiment auszuprobieren. Um einen zweiten Rechner zu verbinden, installiere Sundancer auch dort und öffne auf beiden Geräten `/pair`.",
   quick: "Schnellstart",

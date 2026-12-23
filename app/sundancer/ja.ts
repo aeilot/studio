@@ -21,12 +21,12 @@ export const ja = {
   learn: "ペアリング方法を見る",
   conversation: "ひとつのワークスペース、3 つの使い方。",
   shared:
-    "ミッションの会話、コマンドライン、MCP クライアントは同じデバイス ID を使います。エージェントから開始したタスクを、後からターミナルで確認できます。",
+    "起動するたびに新しい会話が始まります。`/chats` でこの端末の過去の会話を開き、`F2` でデバイス、タスク、承認待ちのリクエストを確認できます。",
   interfaces: "Sundancer の使い方",
   chat: {
     name: "ミッション",
     heading: "エージェントに計画を立ててもらう。",
-    text: "Codex、Claude Code、Gemini CLI、OpenCode からエージェントを選びます。目標を相談し、提案された手順を確認してから、いつ実行するかを決めましょう。結果の分析は、権限を与えた別のエージェントに任せることもできます。",
+    text: "Codex、Claude Code、Gemini CLI、OpenCode から選べます。Codex と Claude の推論の強度は `/effort` で調整できます。`/team` では複数のエージェントに案の比較を依頼し、送信前に各エージェントへの質問を確認できます。",
     link: "エージェントの連携方法を見る",
     enlarge: "Mission Control を原寸で表示",
     alt: "検証済みの CPU 測定結果 2 件と、別のエージェントによる分析を表示した Sundancer の Mission Control 画面。",
@@ -46,14 +46,14 @@ export const ja = {
   },
   cli: {
     name: "CLI",
-    heading: "モデルを使わずにワークフローを実行する。",
-    text: "依存関係のあるタスクをパイプラインにまとめたり、複数のワーカーでパラメーターを変えながら実験したりできます。手順を保存して次回も使えるほか、前回の実行記録を引き継いで途中から再開することもできます。",
-    link: "パイプラインについて詳しく見る",
-    caption:
-      "検索パイプラインの実行例です。事前にパイプラインを設定し、GPU 搭載ワーカーで検索プログラムの実行を許可しています。",
-    preview: "実行計画を確認",
-    run: "パイプラインを開始",
-    collect: "元の実行状況を確認",
+    heading: "同じコードを 2 台でテスト。",
+    text: "まず手元の端末でプロジェクトのテストを実行します。共有するファイルを確認し、必要に応じてペアリング済みの Linux 端末を追加できます。各端末が権限を確認し、個別に結果を返します。",
+    link: "プロジェクトの CI を設定",
+    caption: "テストを含む Rust、Python、シェルのプロジェクトで実行します。初回は sundancer.json を確認してください。",
+    configure: "プロジェクト設定を生成",
+    preview: "ファイルとテストを確認",
+    run: "承認してローカルで実行",
+    collect: "直近の結果を検証",
   },
   runtime: "ターミナルを閉じても、処理は続く。",
   execution:
@@ -76,6 +76,8 @@ export const ja = {
   first: "まずは 1 台から。",
   platforms: "Apple シリコン搭載の Mac と、x86-64 または ARM64 の Linux マシンに対応しています。",
   methods: "インストール方法",
+  reviewScript: "スクリプトを確認",
+  release: "Sundancer リリースノート",
   instructions:
     "ターミナルで `sundancer` を実行し、`/node`、`/start @local` の順に入力すると、付属の CPU ベンチマークを試せます。2 台目のマシンを追加するには、そちらにも Sundancer をインストールし、両方のマシンで `/pair` を入力します。",
   quick: "クイックスタート",

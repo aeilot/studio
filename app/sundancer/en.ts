@@ -19,12 +19,12 @@ export const en = {
   learn: "Explore device pairing",
   conversation: "One workspace, three ways in.",
   shared:
-    "Mission chat, the command line, and MCP clients use the same device identity. Start a task from your agent and check it later in the terminal.",
+    "Each launch starts a fresh conversation. Use `/chats` to reopen a thread on this machine. Press `F2` to check devices, jobs and approvals.",
   interfaces: "Ways to use Sundancer",
   chat: {
     name: "Mission chat",
     heading: "Ask an agent to plan the work.",
-    text: "Choose Codex, Claude Code, Gemini CLI, or OpenCode. Discuss a goal, review the proposed steps, then decide when to run. You can delegate analysis to another authorized agent.",
+    text: "Choose Codex, Claude Code, Gemini CLI or OpenCode. Set the reasoning effort for Codex or Claude with `/effort`. Ask several agents to compare options with `/team`, then review the proposed calls before sending.",
     link: "See how agents collaborate",
     enlarge: "View Mission Control at full size",
     alt: "Sundancer Mission Control showing two verified CPU results and analysis from a second agent.",
@@ -44,14 +44,14 @@ export const en = {
   },
   cli: {
     name: "Command line",
-    heading: "Run a workflow without a model.",
-    text: "Define a pipeline of dependent tasks or sweep a range of parameters across workers. Save the recipe for a new run, or resume an existing run with its original attempts.",
-    link: "Explore pipelines",
-    caption:
-      "Shell commands for a prepared retrieval pipeline with a GPU worker and an approved program.",
-    preview: "Check the plan",
-    run: "Start the pipeline",
-    collect: "Inspect the original run",
+    heading: "Test the same revision on two machines.",
+    text: "Start with your project’s tests on this computer. Preview the files, then add a paired Linux worker when you need a second platform. Each worker checks its permissions and reports its own result.",
+    link: "Set up project CI",
+    caption: "Run these commands from a Rust, Python or shell project with tests. Review sundancer.json before the first run.",
+    configure: "Create the project configuration",
+    preview: "Preview the files and tests",
+    run: "Review and run locally",
+    collect: "Verify the latest results",
   },
   runtime: "Work that outlives the session.",
   execution:
@@ -74,6 +74,8 @@ export const en = {
   first: "Start on one machine.",
   platforms: "Apple Silicon Macs and Linux on x86-64 or ARM64.",
   methods: "Installation method",
+  reviewScript: "Review script",
+  release: "Release notes for Sundancer",
   instructions:
     "Run `sundancer`, then enter `/node` and `/start @local` to try the built-in CPU experiment. To add a second machine, install Sundancer there and open `/pair` on both devices.",
   linux: "Linux packages",

@@ -83,7 +83,8 @@ export default async function SundancerPage({ searchParams }: Props) {
   const lang = sundancerLanguage((await searchParams).lang);
   const cn = lang === "zh-Hans";
   const t = copy[lang];
-  const labels = { methods: t.methods, copy: t.copy, copied: t.copied, failed: t.failed };
+  const { methods, copy: copyLabel, copied, failed, reviewScript, release } = t;
+  const labels = { methods, copy: copyLabel, copied, failed, reviewScript, release };
   const views = [
     {
       item: t.chat,
@@ -115,13 +116,14 @@ export default async function SundancerPage({ searchParams }: Props) {
     },
     {
       item: t.cli,
-      guide: "pipelines",
+      guide: "projects",
       preview: (
         <ShellExample
           commands={[
-            [t.cli.preview, "sundancer pipeline preview search-plan.json"],
-            [t.cli.run, "sundancer pipeline start search-plan.json"],
-            [t.cli.collect, "sundancer pipeline status search-first"],
+            [t.cli.configure, "sundancer init"],
+            [t.cli.preview, "sundancer ci --preview"],
+            [t.cli.run, "sundancer ci"],
+            [t.cli.collect, "sundancer ci status"],
           ]}
         />
       ),
@@ -232,13 +234,13 @@ export default async function SundancerPage({ searchParams }: Props) {
               Distributed Harness
             </p>
             <h2>{t.conversation}</h2>
-            <p>{t.shared}</p>
+            <p><InlineCommands text={t.shared} /></p>
             <Examples label={t.interfaces} names={views.map(({ item }) => item.name)}>
               {views.map(({ item, guide, preview }) => (
                 <div className={styles.panel} key={item.name}>
                   <div>
                     <h3>{item.heading}</h3>
-                    <p>{item.text}</p>
+                    <p><InlineCommands text={item.text} /></p>
                     <a className={styles.more} href={`${docs}/${guide}.md`}>
                       {item.link}
                       <Arrow />
@@ -287,11 +289,7 @@ export default async function SundancerPage({ searchParams }: Props) {
             <h2>{t.first}</h2>
             <p>{t.platforms}</p>
             <Installer />
-            <p>
-              {t.instructions
-                .split("`")
-                .map((part, i) => (i % 2 ? <code key={part}>{part}</code> : part))}
-            </p>
+            <p><InlineCommands text={t.instructions} /></p>
             <div className={styles.guides}>
               <a
                 className={styles.more}
@@ -328,4 +326,8 @@ export default async function SundancerPage({ searchParams }: Props) {
       </footer>
     </div>
   );
+}
+
+function InlineCommands({ text }: { text: string }) {
+  return text.split("`").map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part));
 }
